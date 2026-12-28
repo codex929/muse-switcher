@@ -30,15 +30,15 @@ class UpdateAndRoutingTest {
 
     @Test
     fun trustedReleaseUrlEnforcesRepoScopeAndHttps() {
-        assertTrue(WebDavSync.isTrustedUrl("https://github.com/lucaisgrowing/muse-switcher"))
-        assertTrue(WebDavSync.isTrustedUrl("https://github.com/lucaisgrowing/muse-switcher/releases/download/v1.9.2/Muse-Switcher-1.9.2-Android.apk"))
-        assertTrue(WebDavSync.isTrustedReleaseDownloadUrl("https://github.com/lucaisgrowing/muse-switcher/releases/download/v1.9.2/Muse-Switcher-1.9.2-Android.apk"))
+        assertTrue(WebDavSync.isTrustedUrl("https://github.com/codex929/muse-switcher"))
+        assertTrue(WebDavSync.isTrustedUrl("https://github.com/codex929/muse-switcher/releases/download/v1.9.2/Muse-Switcher-1.9.2-Android.apk"))
+        assertTrue(WebDavSync.isTrustedReleaseDownloadUrl("https://github.com/codex929/muse-switcher/releases/download/v1.9.2/Muse-Switcher-1.9.2-Android.apk"))
         assertTrue(WebDavSync.isTrustedReleaseDownloadUrl("https://objects.githubusercontent.com/github-production-release-asset-2e65be/test"))
         assertTrue(WebDavSync.isTrustedReleaseDownloadUrl("https://release-assets.githubusercontent.com/github-production-release-asset/test"))
-        assertFalse(WebDavSync.isTrustedUrl("http://github.com/lucaisgrowing/muse-switcher/releases/latest"))
-        assertFalse(WebDavSync.isTrustedUrl("https://github.com/lucaisgrowing/muse-switcher-evil/releases/download/v1/malware.apk"))
-        assertFalse(WebDavSync.isTrustedReleaseDownloadUrl("https://github.com/lucaisgrowing/muse-switcher-evil/releases/download/v1/malware.apk"))
-        assertFalse(WebDavSync.isTrustedReleaseDownloadUrl("https://github.com/lucaisgrowing/muse-switcher/blob/main/README.md"))
+        assertFalse(WebDavSync.isTrustedUrl("http://github.com/codex929/muse-switcher/releases/latest"))
+        assertFalse(WebDavSync.isTrustedUrl("https://github.com/codex929/muse-switcher-evil/releases/download/v1/malware.apk"))
+        assertFalse(WebDavSync.isTrustedReleaseDownloadUrl("https://github.com/codex929/muse-switcher-evil/releases/download/v1/malware.apk"))
+        assertFalse(WebDavSync.isTrustedReleaseDownloadUrl("https://github.com/codex929/muse-switcher/blob/main/README.md"))
         assertFalse(WebDavSync.isTrustedUrl("https://github.com/evil/other-repo/releases/download/v1/a.apk"))
         assertFalse(WebDavSync.isTrustedUrl("https://evil.example.com/Muse-Switcher.apk"))
     }
@@ -106,8 +106,8 @@ class UpdateAndRoutingTest {
             QuickPromptRecord(id = "p1", label = "Summary", content = "Summarize this"),
         )
         val payload = BackupPayload(quickPrompts = prompts)
-        val json = BackupCrypto.encryptToJson(payload, "secret-1234")
-        val decoded = BackupCrypto.decryptEnvelopeBytes(json.toByteArray(Charsets.UTF_8), "secret-1234")
+        val json = BackupCrypto.encryptToJson(payload, "secret-12345")
+        val decoded = BackupCrypto.decryptEnvelopeBytes(json.toByteArray(Charsets.UTF_8), "secret-12345")
         assertEquals(1, decoded.quickPrompts.size)
         assertEquals("Summary", decoded.quickPrompts[0].label)
         assertEquals("Summarize this", decoded.quickPrompts[0].content)

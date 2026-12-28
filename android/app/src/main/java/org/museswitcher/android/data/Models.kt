@@ -219,7 +219,7 @@ data class AppSettings(
     val darkMode: String = "system", // "system" | "light" | "dark"
     val language: String = "system", // "system" | "zh-CN" | "en-US" | "ko-KR" | "ru-RU"
     val notificationsEnabled: Boolean = true,
-    val autoCheckUpdates: Boolean = true,
+    val autoCheckUpdates: Boolean = false,
     val quickPrompts: List<QuickPromptRecord> = DEFAULT_QUICK_PROMPTS,
     val webDav: WebDavConfig = WebDavConfig(),
 )

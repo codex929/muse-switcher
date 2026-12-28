@@ -656,7 +656,7 @@ private func pbkdf2Sha256(password: String, salt: Data, iterations: Int) throws 
 
 func encryptBackupPayload(_ payload: BackupPayload, passphrase: String) throws -> EncryptedBackupEnvelope {
   let pass = passphrase.trimmingCharacters(in: .whitespacesAndNewlines)
-  guard pass.count >= 4 else { throw AppError("加密口令长度至少需要 4 位") }
+  guard pass.count >= 12 else { throw AppError("加密口令长度至少需要 12 位") }
   var salt = Data(count: 16)
   _ = salt.withUnsafeMutableBytes { SecRandomCopyBytes(kSecRandomDefault, 16, $0.baseAddress!) }
   let iterations = 120_000

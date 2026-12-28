@@ -70,11 +70,11 @@ class BackupCryptoAndCookieTest {
     @Test
     fun backupCryptoRejectsExcessiveIterations() {
         val payload = BackupPayload(accounts = emptyList())
-        val json = BackupCrypto.encryptToJson(payload, "pass1234")
+        val json = BackupCrypto.encryptToJson(payload, "pass1234-5678")
             .replace("\"iterations\":150000", "\"iterations\":5000000")
         var rejected = false
         try {
-            BackupCrypto.decryptEnvelopeBytes(json.toByteArray(Charsets.UTF_8), "pass1234")
+            BackupCrypto.decryptEnvelopeBytes(json.toByteArray(Charsets.UTF_8), "pass1234-5678")
         } catch (_: IllegalArgumentException) {
             rejected = true
         }
@@ -136,7 +136,7 @@ class BackupCryptoAndCookieTest {
         assertTrue(WebDavSync.compareSemver("1.1.0", "1.0.0") > 0)
         assertTrue(WebDavSync.compareSemver("1.0.0", "1.0.0") == 0)
         assertTrue(WebDavSync.compareSemver("1.9.0", "1.10.0") < 0)
-        assertTrue(WebDavSync.isTrustedUrl("https://github.com/lucaisgrowing/muse-switcher/releases"))
+        assertTrue(WebDavSync.isTrustedUrl("https://github.com/codex929/muse-switcher/releases"))
         assertFalse(WebDavSync.isTrustedUrl("https://evil.example.com/muse.apk"))
     }
 }

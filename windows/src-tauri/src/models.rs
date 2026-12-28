@@ -719,7 +719,7 @@ pub struct AppSettings {
   pub download_dir: String,
   #[serde(default)]
   pub webdav: WebDavConfig,
-  #[serde(default = "default_true")]
+  #[serde(default)]
   pub auto_check_updates: bool,
   #[serde(default)]
   pub auto_warmup_on_start: bool,
@@ -769,7 +769,7 @@ impl Default for AppSettings {
       skills_watch_dir: String::new(),
       download_dir: String::new(),
       webdav: WebDavConfig::default(),
-      auto_check_updates: true,
+      auto_check_updates: false,
       auto_warmup_on_start: false,
       relay: RelayConfig::default(),
       relay_vault: RelayVaultConfig::default(),
@@ -896,10 +896,6 @@ pub struct MuseCodeProviderRecord {
   pub available_models: Vec<String>,
   #[serde(default = "now_ms")]
   pub updated_at_ms: i64,
-}
-
-fn default_true_bool() -> bool {
-  true
 }
 
 fn default_muse_code_proxy_port() -> u16 {
@@ -1052,7 +1048,7 @@ pub struct MuseStoreFile {
   pub muse_code_providers: Vec<MuseCodeProviderRecord>,
   #[serde(default)]
   pub active_muse_code_provider_id: Option<String>,
-  #[serde(default = "default_true_bool")]
+  #[serde(default)]
   pub muse_code_proxy_enabled: bool,
   #[serde(default = "default_muse_code_proxy_port")]
   pub muse_code_proxy_port: u16,
@@ -1548,7 +1544,7 @@ pub fn create_default_store() -> MuseStoreFile {
     external_agents: vec![],
     muse_code_providers: vec![],
     active_muse_code_provider_id: None,
-    muse_code_proxy_enabled: true,
+    muse_code_proxy_enabled: false,
     muse_code_proxy_port: 18421,
     mcp_gateway_enabled: false,
     mcp_gateway_port: 18422,
