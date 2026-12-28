@@ -63,7 +63,7 @@ jobs:
         shell: pwsh
         working-directory: windows
         run: |
-          npx --yes @tauri-apps/cli@2 build --bundles nsis
+          npx --yes @tauri-apps/cli@2.13.1 build --bundles nsis
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $jsAssets = Get-ChildItem -Path "src-tauri/target/release/mobile/assets" -Filter "*.js" -ErrorAction SilentlyContinue
           $cssAssets = Get-ChildItem -Path "src-tauri/target/release/mobile/assets" -Filter "*.css" -ErrorAction SilentlyContinue
